@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "GitHub 轻量工作台",
-    "description": "嵌入 DeepSeek Harness 的轻量 GitHub 工作台。复用本机 gh 登录态，提供 GitHub Agent 工具（PR、Issue、Actions、仓库、Release、标签、密钥及 REST/GraphQL 逃生门），并带来全景工作台与会话右侧栏面板，可在线查看 PR、Issue、构建详情与文件 Diff。需要本机安装并登录 GitHub CLI（gh）；面板对 GitHub 只读，分支切换仅作用于本地且工作区有未提交改动时会拒绝。内置可选的人工审核与本地写操作记录。",
+    "description": "嵌入 DeepSeek Harness 的轻量 GitHub 工作台。复用宿主机已登录的 GitHub CLI（gh），提供 10 个 GitHub Agent 工具（59 个 action），覆盖 Pull Request、Issue、Actions、仓库、Release、标签与 Secret/Variable，另有 REST/GraphQL 逃生门。左侧栏「GitHub」工作台与会话右侧栏「GitHub」标签页可查看工作区与仓库概览、PR、Issue、Run、提交与文件 Diff；在「设置」中可配置 ghPath、审核策略与本地操作记录。需要预先安装并登录 gh，插件不保存 Token。面板对 GitHub 只读，本地仅支持切换分支且工作区有未提交改动时会拒绝；GitHub 写操作只能通过 Agent 工具发起，受审批策略与操作记录约束；readOnly 为 true 时移除全部写 action 与 github_api。",
     "detail": "docs/DETAIL.zh.md"
   }
 }

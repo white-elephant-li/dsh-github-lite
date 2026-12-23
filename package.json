@@ -2,10 +2,19 @@
   "name": "dsh-github-lite",
   "version": "1.0.1",
   "private": true,
-  "description": "A lightweight GitHub workbench for DeepSeek Harness: native gh tools, PR/Issue/Actions review, and a live dashboard with zero runtime dependencies.",
+  "description": "A lightweight GitHub workbench for DeepSeek Harness: 10 GitHub tools (59 actions) backed by GitHub CLI, a dashboard and a session right-sidebar panel, with approvals and an audit log.",
   "type": "module",
   "main": "./index.js",
   "icon": "./icon.svg",
+  "author": "white-elephant-li",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/white-elephant-li/dsh-github-lite.git"
+  },
+  "homepage": "https://github.com/white-elephant-li/dsh-github-lite#readme",
+  "bugs": {
+    "url": "https://github.com/white-elephant-li/dsh-github-lite/issues"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -22,6 +31,7 @@
     "locale/*.json",
     "docs",
     "README.md",
+    "LICENSE",
     "scripts",
     "test"
   ],

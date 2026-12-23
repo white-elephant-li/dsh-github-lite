@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "GitHub lite workbench",
-    "description": "A lightweight GitHub workbench inside DeepSeek Harness. Reuses your local gh login, adds GitHub tools (pull requests, issues, Actions, repositories, releases, labels, secrets and a REST/GraphQL escape hatch), and renders a live dashboard plus a session right-sidebar panel with PR, issue, run and diff review. Requires GitHub CLI (gh) installed and signed in. Panel data is read-only toward GitHub; branch switching is local and refused while the worktree is dirty. Optional approval and a local write-action log are included.",
+    "description": "Lightweight GitHub workbench for DeepSeek Harness. Reuses the signed-in GitHub CLI (gh) and adds 10 GitHub agent tools (59 actions) for pull requests, issues, Actions, repositories, releases, labels and secrets/variables, plus a REST/GraphQL escape hatch. The GitHub workbench in the left sidebar and the GitHub tab in the session right sidebar show workspace and repository overviews, pull requests, issues, runs, commits and file diffs; Settings lets you configure ghPath, approval policy and the local write-action log. Requires gh installed and signed in; the plugin stores no token. The panel is read-only toward GitHub; locally it can only switch branches, which is refused on a dirty worktree. GitHub writes are only made through agent tools under the approval policy and are recorded in the local log; readOnly removes all write actions and github_api.",
     "detail": "docs/DETAIL.md"
   }
 }

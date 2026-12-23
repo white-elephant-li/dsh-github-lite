@@ -1,6 +1,20 @@
-﻿node_modules/
+# Dependencies and build caches
+node_modules/
+coverage/
+*.tsbuildinfo
+
+# Local environment and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Dev preview harness scratch output (screenshots, copied React chunks, mock writes)
 test/.tmp*/
 test/.mock-gh-writes.jsonl
-*.log
+
+# OS / editor noise
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/
