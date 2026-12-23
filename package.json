@@ -1,6 +1,6 @@
 {
   "name": "dsh-github-lite",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "A lightweight GitHub workbench for DeepSeek Harness: native gh tools, PR/Issue/Actions review, and a live dashboard with zero runtime dependencies.",
   "type": "module",

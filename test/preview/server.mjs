@@ -67,7 +67,7 @@ async function runOp(op, p) {
     case 'audit-clear': return { cleared: service.audit.clear({ cwd: p.scope === 'workspace' ? p.cwd : undefined }) };
     case 'config-get': return {
       config: { ghPath: service.cfg.ghPath, readOnly: false, approvalMode: 'high', auditEnabled: true, auditMaxMB: 4 },
-      auditFile: service.audit.filePath, version: '1.0.0',
+      auditFile: service.audit.filePath, ghResolved: service.gh.ghPath, ghSource: service.gh.ghSource, version: '1.0.1',
     };
     case 'config-set': return { saved: true, preview: true };
     default: return null;

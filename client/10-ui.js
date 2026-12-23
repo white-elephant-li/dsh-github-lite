@@ -96,7 +96,7 @@
             compact ? null : h('span', { className: 'ghl-guide-cmd-label' }, c.label),
             h('code', { className: 'ghl-mono' }, c.text),
             h(CopyButton, { text: c.text, title: '复制命令 ' + c.text })))) : null,
-          info.code === 'gh-missing' && !compact ? h('p', { className: 'ghl-guide-note' }, '提示：安装后若仍提示未检测到，请重启 DSH 以刷新 PATH；如 gh 不在 PATH 中，可在「设置 → GitHub CLI 路径」填写绝对路径。') : null,
+          info.code === 'gh-missing' && !compact ? h('p', { className: 'ghl-guide-note' }, '提示：插件会自动查找常见安装位置（Windows 的 C:\\Program Files\\GitHub CLI，macOS / Linux 的 Homebrew 等），无需为此重启 DSH；若仍未检测到，可在「设置 → GitHub CLI」填写 gh.exe 的绝对路径后重试。') : null,
           h('div', { className: 'ghl-guide-actions' },
             props.onRetry ? h('button', { type: 'button', className: 'ghl-btn ghl-btn-sm', onClick: props.onRetry }, h(Icon, { name: 'refresh', size: 13 }), '已处理，重试') : null,
             h('a', { className: 'ghl-btn ghl-btn-ghost ghl-btn-sm', href: 'https://cli.github.com', target: '_blank', rel: 'noreferrer' }, h(Icon, { name: 'external', size: 13 }), 'cli.github.com'))));

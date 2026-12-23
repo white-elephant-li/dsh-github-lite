@@ -10,7 +10,7 @@ window.__ModuleLoader__.load({
     const CSS_ID = 'ghl-styles';
     const API = '/api/github-lite';
     const STYLES = __GHL_STYLES__;
-    const VERSION = '1.0.0';
+    const VERSION = '1.0.1';
 
     // ================================================================ tiny utils
     const pad2 = (n) => String(n).padStart(2, '0');
@@ -202,7 +202,12 @@ window.__ModuleLoader__.load({
         const init = readSnap(cacheKey, enabled);
         setState(init);
         if (!enabled) return undefined;
-        if (!(init.fromCache && Date.now() - init.syncedAt < ttl)) fetchNow(false);
+        // Stale-while-revalidate: paint the snapshot immediately, then always revalidate in the background.
+        // Only "manual" mode skips the background refresh while the snapshot is still within its TTL.
+        // This matters after recovering from a failed state (e.g. gh was not on the Host PATH): a page
+        // refresh must not keep showing the cached "未连接" snapshot for up to TTL before re-asking the Host.
+        const manualFresh = init.fromCache && Date.now() - init.syncedAt < ttl && getSyncSettings().mode === 'manual';
+        if (!manualFresh) fetchNow(false);
         return () => { seq.current++; };
       }, [cacheKey, pkey, enabled]);
       return Object.assign({}, state, { refresh: useCallback((force) => { if (force === false) return fetchNow(false); return fetchNow(true); }, [fetchNow]) });

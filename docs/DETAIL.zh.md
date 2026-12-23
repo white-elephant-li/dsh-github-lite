@@ -31,10 +31,12 @@
 
 ![设置](screenshots/dash-settings.png)
 
+![设置 · GitHub CLI 与解析到的 gh 路径](screenshots/dash-settings-cli.png)
+
 - `数据同步`：实时快照（SWR）/ 定时同步 / 仅手动；回到窗口自动刷新。
 - `审核与权限`：审批模式、只读模式、审计开关与体积上限。
 - `操作记录`：跳到审计视图。
-- `GitHub CLI`：`ghPath`、`gitPath` 等宿主配置（保存后写 profile 并重载）。
+- `GitHub CLI`：`ghPath`、`gitPath` 等宿主配置（保存后写 profile 并重载）；并显示**当前解析到的 gh 可执行文件及来源**（PATH / 自动发现 / 配置路径 / 未找到）。
 - `关于`：版本与能力摘要。
 
 ## 5. 操作记录（审计）
@@ -94,6 +96,6 @@ Run 详情按 job 展开步骤（成功 / 失败 / 跳过 / 运行中）；只�
 1. `test/preview/prep.mjs`：从本机 DSH 安装的 `@deepseek-ai/dsh-client-ui-react/lib` 复制 React 19 chunks 到 `test/.tmp-preview/react/`（这一步只做一次）。
 2. `test/preview/server.mjs`：本地 HTTP 服务，托管 harness 页面、`client.js` 与 React chunks；`POST /api/github-lite` 用**真实的 `GithubLite` 服务**处理，`ghPath` 指向 `test/mock-gh.cmd`，工作区是 `D:\AI\workspace`。
 3. `test/preview/harness.js`：模拟 DSH 的 `window.__ModuleLoader__.load`，取出插件的 `factory` 并用假的 Cordis `ctx` 调 `apply()`，把 `main` 或 `sidebar.right.pane.tab` 注册的组件用 `ReactDOM.createRoot` 渲染到独立页面。
-4. `test/preview/shot.mjs`：无头 Edge + 原生 CDP：逐场景导航、等待数据、模拟点击、截图、收集控制台异常。31 个场景覆盖主/右栏、弹窗、深色、窄屏。
+4. `test/preview/shot.mjs`：无头 Edge + 原生 CDP：逐场景导航、等待数据、模拟点击、截图、收集控制台异常。32 个场景覆盖主/右栏、弹窗、深色、窄屏。
 
 它不是插件运行时的一部分，也不会被 DSH 加载；`test/.tmp-preview/` 已被忽略。

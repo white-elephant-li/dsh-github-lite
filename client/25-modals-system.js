@@ -98,8 +98,9 @@
             section === 'cli' ? h('div', { className: 'ghl-settings-section' },
               h('div', { className: 'ghl-settings-h' }, 'GitHub CLI'), h('p', { className: 'ghl-settings-lead' }, '插件通过本机 gh 访问 GitHub，并直接复用 gh 的登录态；不保存任何 Token，也不会把凭据写入日志。'),
               cfgRes.loading ? h(Skeleton, { lines: 3 }) : cfgRes.error ? h(ErrorBox, { error: cfgRes.error, compact: true }) : h(React.Fragment, null,
-                h('label', { className: 'ghl-field' }, h('span', { className: 'ghl-field-label' }, 'gh 可执行文件路径'), h('span', { className: 'ghl-field-hint' }, '默认 gh（从 PATH 查找）。可以填写绝对路径，例如 C:\\Program Files\\GitHub CLI\\gh.exe。'), h('input', { className: 'ghl-input', type: 'text', value: cfgDraft.ghPath || '', spellCheck: false, autoComplete: 'off', onChange: (e) => patchCfg({ ghPath: e.target.value }) })),
-                h('div', { className: 'ghl-note ghl-note-col' }, h('div', null, h(Icon, { name: 'terminal', size: 13 }), ' 首次使用：'), h('code', { className: 'ghl-mono' }, 'winget install --id GitHub.cli'), h('code', { className: 'ghl-mono' }, 'gh auth login'), h('div', { className: 'ghl-muted' }, '安装后需要重新打开 DSH（刷新 PATH 才能生效）。')),
+                h('label', { className: 'ghl-field' }, h('span', { className: 'ghl-field-label' }, 'gh 可执行文件路径'), h('span', { className: 'ghl-field-hint' }, '默认 gh：先从 PATH 查找，找不到时会自动查找常见安装位置（如 C:\\Program Files\\GitHub CLI\\gh.exe、Homebrew）。也可以直接填写绝对路径。'), h('input', { className: 'ghl-input', type: 'text', value: cfgDraft.ghPath || '', spellCheck: false, autoComplete: 'off', onChange: (e) => patchCfg({ ghPath: e.target.value }) })),
+                h('div', { className: 'ghl-note' }, h(Icon, { name: 'terminal', size: 13 }), ' 当前解析到：', cfgRes.data.ghResolved && cfgRes.data.ghSource !== 'none' ? h(React.Fragment, null, h('code', { className: 'ghl-mono ghl-break' }, String(cfgRes.data.ghResolved)), h('span', { className: 'ghl-muted' }, `（${cfgRes.data.ghSource === 'fallback' ? '自动发现' : cfgRes.data.ghSource === 'PATH' ? '来自 PATH' : '配置路径'}）`)) : h('span', { className: 'ghl-warn-text' }, '未找到 gh，请检查路径或安装 GitHub CLI。')),
+                h('div', { className: 'ghl-note ghl-note-col' }, h('div', null, h(Icon, { name: 'terminal', size: 13 }), ' 首次使用：'), h('code', { className: 'ghl-mono' }, 'winget install --id GitHub.cli'), h('code', { className: 'ghl-mono' }, 'gh auth login'), h('div', { className: 'ghl-muted' }, '安装后无需重启 DSH：插件会自动查找常见安装位置；若仍未检测到，把 gh.exe 的绝对路径填到上面的输入框并保存。')),
                 h('div', { className: 'ghl-note' }, h(Icon, { name: 'lock', size: 13 }), '面板与只读工具只读取 GitHub 数据；所有 GitHub 写操作只能由 Agent 工具发起，并遵循审核策略。'))) : null,
 
             section === 'about' ? h('div', { className: 'ghl-settings-section' },
@@ -182,7 +183,7 @@
         h('div', { className: 'ghl-note' }, h(Icon, { name: 'terminal', size: 13 }), ' 对话中输入 /gh status 可诊断 gh 安装与登录、当前工作区的仓库与待办概览；/gh help 查看子命令。'));
 
       const faqs = [
-        ['提示未检测到 gh', '安装 GitHub CLI（winget / brew）并重开 DSH；若 gh 不在 PATH 中，到「设置 → GitHub CLI」填绝对路径。'],
+        ['提示未检测到 gh', '确认 GitHub CLI 已安装并已执行 gh auth login。插件会自动查找常见安装位置；若仍提示未检测到，到「设置 → GitHub CLI」填 gh.exe 的绝对路径并保存。'],
         ['提示尚未登录 / 缺少权限', '在终端执行 gh auth login，或按面板给出的 gh auth refresh 命令补齐权限后点击重试。'],
         ['仓库数据为空但本地仓库正常', '只有 origin 指向 github.com 的仓库才会关联云端数据；确认 git remote -v，或在工具调用中显式传 repo="owner/name"。'],
         ['工作区有很多仓库，右栏没自动选中', '在右栏顶部的仓库下拉里选择；选择会按会话记住。'],

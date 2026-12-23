@@ -36,6 +36,7 @@ const writeLog = path.join(tmp, 'mock-writes.jsonl');
 process.env.MOCK_GH_LOG = writeLog;
 
 const { normalizeConfig, sanitizeAuditArgs } = await import('../index.js');
+const { resolveGhPath, ghFallbackCandidates, createGh, classifyGhError } = await import('../lib/gh.js');
 const { GithubLite, extractFailureBlocks } = await import('../lib/github.js');
 const { buildTools, classifyRisk, isWriteCall, requiresConfirm } = await import('../lib/tools.js');
 const { runGhCommand } = await import('../lib/routes.js');
@@ -80,6 +81,46 @@ console.log('dsh-github-lite host tests');
 await test('gh runner executes the mock CLI through the Windows shim', async () => {
   const r = await service.gh.run(['--version']);
   assert.match(r.stdout, /gh version 2\.70\.0/);
+});
+
+await test('gh resolution: PATH first, then well-known install locations, explicit path verbatim', async () => {
+  // 1) A bare "gh" resolves through PATH when present (fake executable in a temp dir).
+  const fakeBin = path.join(tmp, 'fakebin');
+  fs.mkdirSync(fakeBin, { recursive: true });
+  const fakeGh = path.join(fakeBin, process.platform === 'win32' ? 'gh.exe' : 'gh');
+  fs.writeFileSync(fakeGh, '');
+  const savedPath = process.env.PATH;
+  try {
+    process.env.PATH = fakeBin;
+    const g = createGh({ ghPath: 'gh' });
+    assert.equal(g.ghSource, 'PATH');
+    assert.equal(g.ghPath, fakeGh);
+    assert.equal(g.requestedGhPath, 'gh');
+  } finally {
+    process.env.PATH = savedPath;
+  }
+  // 2) An explicit path (contains a separator) is used verbatim, never rewritten.
+  const explicitPath = path.join(tmp, 'custom', 'gh.exe');
+  const explicit = resolveGhPath(explicitPath);
+  assert.equal(explicit.source, 'config');
+  assert.equal(explicit.path, explicitPath);
+  // 3) GUI-launched hosts may inherit a PATH snapshot without the CLI on it. If gh is installed in a
+  //    well-known location but missing from this process PATH, resolution must still find it.
+  const existingFallback = ghFallbackCandidates().find((p) => fs.existsSync(p));
+  const pathHasGh = String(process.env.PATH || '').split(path.delimiter).filter(Boolean)
+    .some((d) => ['.exe', '.cmd', '.bat', ''].some((ext) => fs.existsSync(path.join(d.replace(/^"|"$/g, ''), 'gh' + ext))));
+  const resolved = resolveGhPath('gh');
+  if (existingFallback) {
+    assert.notEqual(resolved.source, 'none', 'installed gh must be discoverable even when PATH lacks it');
+    assert.ok(fs.existsSync(resolved.path), 'resolved gh path must exist');
+    if (!pathHasGh) {
+      assert.equal(resolved.source, 'fallback');
+      assert.equal(resolved.path, existingFallback);
+    }
+  }
+  assert.equal(resolveGhPath('definitely-not-an-installed-gh-binary').source, 'none');
+  // A real "not logged in" message from gh must map to the auth guide, not to a generic failure.
+  assert.equal(classifyGhError('You are not logged into any GitHub hosts. To log in, run: gh auth login', 1).code, 'gh-auth');
 });
 
 await test('overview aggregates account, workspaces, repos, pulls, issues', async () => {
@@ -326,7 +367,8 @@ await test('api and help tools work', async () => {
 
 await test('/gh status reports plugin, gh and workspace information', async () => {
   const text = await runGhCommand(service, cfg, 'status');
-  assert.match(text, /dsh-github-lite v1\.0\.0/);
+  assert.match(text, /dsh-github-lite v1\.0\.\d+/);
+  assert.match(text, /（配置路径）/);
   assert.match(text, /gh version/);
   assert.match(text, /账号: @octocat/);
   assert.match(text, /工作区: 1 个/);

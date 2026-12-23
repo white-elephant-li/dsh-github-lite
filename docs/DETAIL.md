@@ -63,6 +63,6 @@ failure-anchored logs only on demand.
 3. `test/preview/harness.js` emulates `window.__ModuleLoader__.load`, invokes the plugin's `factory` and `apply(ctx)` with a fake
    Cordis context, then renders the registered `main` / `sidebar.right.pane.tab` component with `ReactDOM.createRoot`.
 4. `test/preview/shot.mjs` drives headless Edge over raw CDP: navigate, wait, click, screenshot, collect console errors.
-   31 scenarios cover both surfaces, modals, dark theme and a narrow viewport.
+   32 scenarios cover both surfaces, modals, dark theme and a narrow viewport.
 
 The harness is dev-only; it is not loaded by DSH and `test/.tmp-preview/` is git-ignored.
