@@ -27,15 +27,16 @@
   ],
   "scripts": {
     "build": "node scripts/build-client.mjs",
-    "test": "node test/run.mjs"
+    "test": "node test/run.mjs && node test/client-sim.mjs",
+    "preview": "node test/preview/server.mjs",
+    "preview:shots": "node test/preview/shot.mjs"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
     "client": {
-      "platform": "web",
-      "immediately": true
+      "platform": "web"
     }
   },
   "engines": {

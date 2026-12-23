@@ -1,0 +1,41 @@
+/* Dev-only preview harness: stand-in for DSH's --dsw-alias-* tokens (light + dark).
+   The real plugin never ships these values — it reads the live tokens from the DSH theme. */
+:root[data-theme="light"] {
+  --dsw-alias-bg-base: #ffffff;
+  --dsw-alias-bg-layer-1: #fbfbfc;
+  --dsw-alias-bg-layer-2: #f1f2f5;
+  --dsw-alias-bg-overlay: #ffffff;
+  --dsw-alias-border-l1: #e4e6eb;
+  --dsw-alias-border-l2: #d0d3da;
+  --dsw-alias-brand-primary: #3b6ef6;
+  --dsw-alias-label-primary: #1b1e24;
+  --dsw-alias-label-secondary: #6b7280;
+  --dsw-alias-state-error-primary: #d64545;
+  --dsw-alias-state-idle-primary: #5b6b8c;
+  --dsw-alias-state-success-primary: #1f9d63;
+  --dsw-alias-state-warn-primary: #c5841a;
+  --dsw-specific-sidebar-fill: #f7f8fa;
+}
+:root[data-theme="dark"] {
+  --dsw-alias-bg-base: #14161a;
+  --dsw-alias-bg-layer-1: #1b1e24;
+  --dsw-alias-bg-layer-2: #242830;
+  --dsw-alias-bg-overlay: #242830;
+  --dsw-alias-border-l1: #2c313b;
+  --dsw-alias-border-l2: #3c4350;
+  --dsw-alias-brand-primary: #7aa2ff;
+  --dsw-alias-label-primary: #e8eaf0;
+  --dsw-alias-label-secondary: #9aa3b2;
+  --dsw-alias-state-error-primary: #ff7b7b;
+  --dsw-alias-state-idle-primary: #8bb4ff;
+  --dsw-alias-state-success-primary: #4fd18b;
+  --dsw-alias-state-warn-primary: #f0b350;
+  --dsw-specific-sidebar-fill: #181b20;
+}
+html, body { height: 100%; margin: 0; }
+body { background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); font-family: ui-sans-serif, system-ui, "Segoe UI", "Microsoft YaHei", sans-serif; }
+#root { height: 100%; min-height: 100vh; }
+body.is-dashboard #root { display: flex; flex-direction: column; }
+body.is-rightbar { background: var(--dsw-specific-sidebar-fill); }
+body.is-rightbar #root { width: 362px; height: 100vh; display: flex; flex-direction: column; border-left: 1px solid var(--dsw-alias-border-l1); overflow: hidden; }
+.harness-error { padding: 14px; color: #b00020; white-space: pre-wrap; font: 12px ui-monospace, Consolas, monospace; }

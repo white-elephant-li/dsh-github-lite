@@ -204,6 +204,13 @@
         return () => { ac.abort(); if (logAc.current) logAc.current.abort(); };
       }, [repo, id, reload]);
       const data = res.data; const run = data && data.run;
+      if (!run) {
+        // Loading / error / malformed payload: no run metadata to render yet.
+        return h(Modal, { titleNode: `运行 #${id}`, subtitle: `${repo} · run ${id}`, onClose, icon: 'play', width: 960, height: '88vh' },
+          res.loading ? h('div', { className: 'ghl-modal-loading' }, h(Skeleton, { lines: 8 })) : null,
+          res.error ? h('div', { className: 'ghl-modal-pad' }, h(ErrorBox, { error: res.error, onRetry: () => setReload((x) => x + 1) })) : null,
+          data ? h('div', { className: 'ghl-modal-pad' }, h(EmptyState, { icon: 'play', title: '未找到该运行', hint: '这个运行可能已被删除或过期。' })) : null);
+      }
       const external = run && safeExternalUrl(run.url);
       const failedRun = run && ['failure', 'timed_out', 'startup_failure'].includes(String(run.conclusion || '').toLowerCase());
       const loadLog = () => {

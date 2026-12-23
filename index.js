@@ -87,6 +87,15 @@ function approvalReason(tool, args) {
   return clipReason(lines.join('\n'));
 }
 
+/** Copy of tool arguments that is safe to persist in the local audit log (never keep secret material). */
+export function sanitizeAuditArgs(tool, args) {
+  const a = args && typeof args === 'object' ? args : {};
+  if (tool === 'github_secret' && String(a.action) === 'set' && a.value !== undefined) {
+    return { ...a, value: '***' };
+  }
+  return a;
+}
+
 export function apply(ctx, rawConfig = {}) {
   const cfg = normalizeConfig(rawConfig);
   const service = new GithubLite(ctx, cfg);
@@ -184,11 +193,12 @@ export function apply(ctx, rawConfig = {}) {
       const cwd = service.resolveCwd(exec);
       const ws = service.workspaceForPath(cwd);
       service.audit.record({
-        tool, action: String(args.action || (tool === 'github_api' ? String(args.method || 'GET').toUpperCase() : '')), args,
+        tool, action: String(args.action || (tool === 'github_api' ? String(args.method || 'GET').toUpperCase() : '')),
         repo: args.repo || (tool === 'github_label' ? '' : ''),
         workspace: ws?.path || cwd, cwd,
         risk: classifyRisk(tool, args) === 'high' ? 'high' : 'write',
         decision, outcome: failed ? 'error' : 'ok', error: errMsg,
+        args: sanitizeAuditArgs(tool, args),
       });
     } catch (err) {
       service.log(`审计记录失败（不影响工具结果）：${err?.message || err}`);

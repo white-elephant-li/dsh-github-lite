@@ -205,7 +205,8 @@
     function OrgsView(props) {
       const orgsRes = props.orgsRes; const orgRes = props.orgRes; const orgName = props.orgName; const orgRepo = props.orgRepo;
       if (!orgName) {
-        const orgs = (orgsRes.data && orgsRes.data.orgs) || [];
+        const orgData = orgsRes.data;
+        const orgs = Array.isArray(orgData) ? orgData : ((orgData && orgData.orgs) || []);
         if (orgsRes.loading && !orgsRes.data) return h('div', { className: 'ghl-org-loading' }, h(SkeletonCards, { count: 3 }));
         if (orgsRes.error && !orgsRes.data) return h(ErrorBox, { error: orgsRes.error, onRetry: () => orgsRes.refresh(true) });
         if (!orgs.length) return h(EmptyState, { icon: 'users', title: '没有所属组织', hint: '当前 gh 账号还不是任何 GitHub 组织的成员。' });

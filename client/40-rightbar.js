@@ -168,7 +168,7 @@
               hasMore ? h('button', { type: 'button', className: 'ghl-loadmore', onClick: loadMoreCommits, disabled: extra && extra.loading }, extra && extra.loading ? h(Spinner, { size: 12 }) : h(Icon, { name: 'down', size: 13 }), extra && extra.loading ? '加载中…' : `加载更多提交（已显示 ${commits.length} / ${total}）`) : null);
           } else if (tab === 'changes' && local) {
             panes = local.files.length ? h('div', { className: 'ghl-files' },
-              h('div', { className: 'ghl-section-label ghl-section-row' }, h('span', null, h(Icon, { name: 'file', size: 13 }), '未提交改动'), h('span', { className: 'ghl-muted' }, `${local.files.length} 个文件 · +${local.files.reduce((n, f) => n + (f.additions || 0), 0)} −${local.files.reduce((n, f) => n + (f.deletions || 0), 0)}`)),
+              h('div', { className: 'ghl-section-label ghl-section-row' }, h('span', null, h(Icon, { name: 'file', size: 13 }), '未提交改动'), h('span', { className: 'ghl-muted' }, `${local.files.length} 个文件` + (local.files.some((f) => f.additions != null || f.deletions != null) ? ` · +${local.files.reduce((n, f) => n + (f.additions || 0), 0)} −${local.files.reduce((n, f) => n + (f.deletions || 0), 0)}` : ''))),
               local.files.map((f) => {
                 const meta = FILE_STATUS[f.status] || ['修改', 'is-mod'];
                 return h('button', { key: f.path, type: 'button', className: 'ghl-file-row', title: '查看这个文件的工作区 Diff', onClick: () => openModal({ type: 'file-diff', cwd: data.cwd, relativePath: local.relativePath, path: f.path }) },

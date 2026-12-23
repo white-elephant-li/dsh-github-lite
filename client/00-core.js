@@ -7,6 +7,7 @@ window.__ModuleLoader__.load({
     const { useState, useEffect, useRef, useMemo, useCallback, useSyncExternalStore } = React;
 
     const PLUGIN_ID = 'dsh-github-lite';
+    const CSS_ID = 'ghl-styles';
     const API = '/api/github-lite';
     const STYLES = __GHL_STYLES__;
     const VERSION = '1.0.0';

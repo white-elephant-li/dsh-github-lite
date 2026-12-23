@@ -35,7 +35,7 @@ const mockGh = path.join(ROOT, 'test', process.platform === 'win32' ? 'mock-gh.c
 const writeLog = path.join(tmp, 'mock-writes.jsonl');
 process.env.MOCK_GH_LOG = writeLog;
 
-const { normalizeConfig } = await import('../index.js');
+const { normalizeConfig, sanitizeAuditArgs } = await import('../index.js');
 const { GithubLite, extractFailureBlocks } = await import('../lib/github.js');
 const { buildTools, classifyRisk, isWriteCall, requiresConfirm } = await import('../lib/tools.js');
 const { runGhCommand } = await import('../lib/routes.js');
@@ -163,6 +163,10 @@ await test('local commit detail and file diff work without GitHub', async () => 
   assert.match(d.patch, /Uncommitted line/);
   const u = await service.getFileDiff({ cwd: workspace, path: 'new-file.txt' });
   assert.match(u.patch, /\+new file content/);
+  const lg = await service.getCommits({ cwd: workspace, skip: 0, limit: 5 });
+  assert.ok(lg.total >= 1, 'getCommits returns a total');
+  assert.equal(lg.commits[0].sha, head, 'newest commit first');
+  assert.ok(lg.commits[0].shortSha && lg.commits[0].subject, 'commit row has shortSha + subject');
 });
 
 await test('branch switch refuses a dirty worktree and succeeds after commit', async () => {
@@ -257,6 +261,12 @@ await test('secret set keeps the value out of argv and uses stdin', async () => 
   assert.equal(last.kind, 'secret.set');
   assert.ok(last.args.includes('DEPLOY_KEY'));
   assert.ok(!last.args.some((a) => a.includes('super-secret-value-123')));
+  // The local audit log must never receive the secret value either.
+  const logged = sanitizeAuditArgs('github_secret', { action: 'set', kind: 'secret', name: 'DEPLOY_KEY', value: 'super-secret-value-123', repo: 'octocat/hello-world' });
+  assert.equal(logged.value, '***');
+  assert.equal(logged.name, 'DEPLOY_KEY');
+  assert.ok(!JSON.stringify(logged).includes('super-secret-value-123'));
+  assert.equal(sanitizeAuditArgs('github_secret', { action: 'list' }).value, undefined);
   const list = await secretTool.execute({ action: 'list', repo: 'octocat/hello-world' }, exec);
   assert.match(list.markdown, /DEPLOY_KEY/);
   const variable = await secretTool.execute({ action: 'get', kind: 'variable', name: 'NODE_ENV', repo: 'octocat/hello-world' }, exec);
