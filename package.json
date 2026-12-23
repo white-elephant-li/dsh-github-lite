@@ -1,0 +1,52 @@
+{
+  "name": "dsh-github-lite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A lightweight GitHub workbench for DeepSeek Harness: native gh tools, PR/Issue/Actions review, and a live dashboard with zero runtime dependencies.",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "docs",
+    "README.md",
+    "scripts",
+    "test"
+  ],
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "test": "node test/run.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": "^0.3.0-rc.5"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "github",
+    "gh-cli"
+  ],
+  "license": "MIT"
+}

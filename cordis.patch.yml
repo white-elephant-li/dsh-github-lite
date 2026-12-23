@@ -1,0 +1,10 @@
+- insert:
+    - id: github-lite
+      name: dsh-github-lite
+      config:
+        ghPath: gh
+        gitPath: git
+        readOnly: false
+        approvalMode: high
+        auditEnabled: true
+        auditMaxMB: 4

@@ -1,0 +1,6 @@
+﻿node_modules/
+test/.tmp*/
+test/.mock-gh-writes.jsonl
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "GitHub lite workbench",
+    "description": "A lightweight GitHub workbench inside DeepSeek Harness. Reuses your local gh login, adds GitHub tools (pull requests, issues, Actions, repositories, releases, labels, secrets and a REST/GraphQL escape hatch), and renders a live dashboard plus a session right-sidebar panel with PR, issue, run and diff review. Requires GitHub CLI (gh) installed and signed in. Panel data is read-only toward GitHub; branch switching is local and refused while the worktree is dirty. Optional approval and a local write-action log are included.",
+    "detail": "docs/DETAIL.md"
+  }
+}
