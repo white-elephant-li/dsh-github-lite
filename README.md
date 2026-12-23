@@ -333,26 +333,9 @@ dsh-github-lite/
 - **界面未经真实窗口目视**：截图来自预览 harness；主题变量为近似值。实际字体、行距与颜色以 DSH 主题为准。
 - **`github_api` 不做逐字段校验**：它按给定方法、路径、参数调用 `gh api`；错误由 GitHub 返回。使用前请自行核对参数，不要在参数中放入 Token。
 - **截断与预算**：超长工具输出、超大 Diff 与超大日志会被截断；工作区仓库扫描有上限，超出时显示「扫描不完整」。
-- **未实现的能力**：参考 `dsh-github-flow` 的任务级原语、审查规则与严重度规范化、`.git` 文件监听、自更新、多语言界面、遥测、附件下载等未包含在本插件中。长尾 API 可用 `github_api` 访问。
+- **未实现的能力**：`.git` 文件监听、自更新、多语言界面、遥测、附件下载、任务级原语与规则化审查等未包含在本插件中。长尾 API 可用 `github_api` 访问。
 - **本地 Git 与远端仓库的关联**：工作区仓库需要有一个 GitHub 的 `origin`（或手动指定仓库）才会显示远端 PR / Issue / Actions；否则右侧栏只显示本地 Git 信息。
-
-## 与 dsh-github-flow 的范围对比
-
-| 维度 | dsh-github-flow | dsh-github-lite |
-| --- | --- | --- |
-| 定位 | 覆盖 19 个领域、107 个 action 的全能 GitHub 工作台 | 核心流程优先的轻量工作台：10 个工具、59 个 action，另有 `github_api` 逃生门 |
-| 源码与构建 | TypeScript、tsdown、pnpm-lock、npm 依赖 | 纯 ESM JavaScript、零 npm 运行时依赖、单脚本构建 |
-| 客户端产物 | 约 551,000 字符的 `lib/client.js` | 约 259 KB 的 `client.js`（含内联 CSS） |
-| 工作台 | 全景驾驶舱 | 统计卡、待办条、五个标签页、搜索、组织下钻、详情弹窗 |
-| 会话右侧栏 | 有；带 `.git` 文件监听 | 有五个页签；用快照 + 焦点 / 定时 / 手动刷新替代文件监听 |
-| PR / Issue / Run | 完整流程；带任务原语、规则与行级评注折叠 | PR 全生命周期、Issue 流程、Run 与失败日志、行级评注（≤50 条）；不含任务原语与规则引擎 |
-| 长尾领域 | 规则集、缓存、Gist、Discussion、Projects、Codespace 等独立工具 | 通过 `github_api` 的 REST / GraphQL 访问 |
-| 审批、只读、操作记录 | 有 | 有；`approvalMode: high / all / off`、`readOnly`、本地 JSONL 记录与导出 |
-| 自更新 / 多语言 / 遥测 | 有 | 不包含；更新方式为 `git pull` 后重新启用条目 |
-| 测试 | 自带测试套件 | 21 项 Host 测试 + 客户端模拟 + 32 个预览场景 |
-
-**取舍理由**：长尾领域低频且 API 变动大，独立工具会扩大 Agent 上下文和维护面，因此用 `github_api` 覆盖；常驻文件监听、自更新、多语言与遥测增加资源或维护成本，本插件优先保留核心流程与可预测的行为。
 
 ## 许可
 
-本项目以 [MIT License](LICENSE) 发布。`dsh-github-flow` 仅作为功能与体验的参考对象，本实现未复制其代码。
+本项目以 [MIT License](LICENSE) 发布。
