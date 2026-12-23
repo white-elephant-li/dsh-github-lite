@@ -1,5 +1,7 @@
 # dsh-github-lite · DeepSeek Harness 的轻量 GitHub 工作台
 
+简体中文 | [English](README.en.md)
+
 `dsh-github-lite` 是 DeepSeek Harness（DSH）的 Cordis bundle 插件：它在 DSH 左侧栏提供 GitHub 工作台，在会话右侧栏提供 GitHub 标签页，并给 Agent 提供 **10 个 GitHub 工具（59 个 action）**。插件通过 GitHub CLI（`gh`）访问 GitHub，复用 `gh` 已登录的凭据，不在插件配置中保存 Token；Host 与浏览器端均无 npm 运行时依赖。
 
 - **给 Agent**：PR、Issue、Actions、仓库、Release、标签、Secret / Variable 等工具，以及 REST / GraphQL 逃生门。
@@ -271,7 +273,8 @@ npm test                        # 依次运行上面两个测试脚本
 
 ```text
 dsh-github-lite/
-├─ README.md                    项目说明（本文件）
+├─ README.md                    中文项目说明（本文件）
+├─ README.en.md                 English README
 ├─ LICENSE                      MIT 许可证
 ├─ package.json                 DSH bundle 清单：入口、客户端、图标、locale、文件列表、engines
 ├─ cordis.patch.yml             bundle 补丁：插入 github-lite 条目与默认配置
