@@ -275,7 +275,7 @@ npm test                        # 依次运行上面两个测试脚本
 dsh-github-lite/
 ├─ README.md                    中文项目说明（本文件）
 ├─ README.en.md                 English README
-├─ LICENSE                      MIT 许可证
+├─ LICENSE                      MITNC-1.0 许可证
 ├─ package.json                 DSH bundle 清单：入口、客户端、图标、locale、文件列表、engines
 ├─ cordis.patch.yml             bundle 补丁：插入 github-lite 条目与默认配置
 ├─ icon.svg                     插件图标（36×36，原创分支图）
@@ -341,4 +341,4 @@ dsh-github-lite/
 
 ## 许可
 
-本项目以 [MIT License](LICENSE) 发布。
+本项目以 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) 发布。

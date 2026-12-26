@@ -277,7 +277,7 @@ Rebuild and commit `client.js` after changing `client/`. DSH loads the built art
 dsh-github-lite/
 ├─ README.md                    Chinese project documentation
 ├─ README.en.md                 English project documentation (this file)
-├─ LICENSE                      MIT License
+├─ LICENSE                      MITNC-1.0 License
 ├─ package.json                 DSH bundle manifest: entries, client, icon, locale, file list, engines
 ├─ cordis.patch.yml             bundle patch: inserts the github-lite row with default configuration
 ├─ icon.svg                     Plugin icon (36×36, original branch glyph)
@@ -343,4 +343,4 @@ The records below come from the **test machine** (Windows; DSH `0.3.0-rc.5`, `de
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
