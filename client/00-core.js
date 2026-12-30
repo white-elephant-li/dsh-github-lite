@@ -10,7 +10,7 @@ window.__ModuleLoader__.load({
     const CSS_ID = 'ghl-styles';
     const API = '/api/github-lite';
     const STYLES = __GHL_STYLES__;
-    const VERSION = '1.0.1';
+    const VERSION = '1.0.2';
 
     // ================================================================ tiny utils
     const pad2 = (n) => String(n).padStart(2, '0');

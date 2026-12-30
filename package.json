@@ -1,6 +1,6 @@
 {
   "name": "dsh-github-lite",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "A lightweight GitHub workbench for DeepSeek Harness: 10 GitHub tools (59 actions) backed by GitHub CLI, a dashboard and a session right-sidebar panel, with approvals and an audit log.",
   "type": "module",
@@ -52,7 +52,7 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "^0.3.0-rc.5 || ^0.4.0-rc.2"
   },
   "keywords": [
     "dsh-plugin",

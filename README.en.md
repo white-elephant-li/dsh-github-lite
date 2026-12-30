@@ -39,7 +39,7 @@ The plugin interface is currently Chinese-only. UI labels are quoted below in Ch
 
 | Dependency | Requirement |
 | --- | --- |
-| DSH | Tested on the `desktop` profile with `0.3.0-rc.5`; the manifest declares `engines.dsh: ^0.3.0-rc.5`. Other versions have not been tested. |
+| DSH | Tested on the `desktop` profile with `0.3.0-rc.5` and `0.4.0-rc.2`; the manifest accepts both `^0.3.0-rc.5` and `^0.4.0-rc.2` in `engines.dsh`. Other versions have not been tested. |
 | Node.js | `>=22` (declared as `engines.node`). When using DSH normally, its bundled runtime is used; a command-line Node.js is only needed to run builds or tests from source. |
 | Git | The `git` command must be available (on `PATH`, or configured through `gitPath`). |
 | GitHub CLI | `gh` installed and signed in through `gh auth login`; `gh auth status` succeeds. The plugin neither reads nor stores a token. |
@@ -320,21 +320,21 @@ Following the DSH detail-page format, `docs/DETAIL.md` and `docs/DETAIL.zh.md` c
 
 ## Verification
 
-The records below come from the **test machine** (Windows; DSH `0.3.0-rc.5`, `desktop` profile). Unless noted otherwise, GitHub data came from the repository's mock `gh` and no real GitHub API was called.
+The records below come from the **test machine** (Windows; `desktop` profile; v1.0.1 verified on DSH `0.3.0-rc.5`, v1.0.2 verified on DSH `0.4.0-rc.2`). Unless noted otherwise, GitHub data came from the repository's mock `gh` and no real GitHub API was called.
 
 | Check | Result |
 | --- | --- |
-| Host automation: `node test/run.mjs` | **21 / 21 passed.** Covers gh execution and executable resolution, overview, repository, PR / Issue / Run details, failure logs, local commits and diffs, branch switching, search, activity log, tool registration, approval, read-only mode, Secret input, `/gh status`, and more. |
+| Host automation: `node test/run.mjs` | **22 / 22 passed.** Covers gh execution and executable resolution, overview, repository, PR / Issue / Run details, failure logs, local commits and diffs, branch switching, search, activity log, tool registration, approval, read-only mode, Secret input, `/gh status`, plus the DSH 0.3 `Workspace.path` and DSH 0.4 `defaultEnvironmentId` / `environments` workspace models. |
 | Client simulation: `node test/client-sim.mjs` | **Passed.** Verifies module registration, the factory and `apply`, registration on all four slots, style injection, and that the CSS contains no hard-coded colors. |
 | UI regression: `node test/preview/shot.mjs` | **32 / 32 scenes passed.** Headless Edge renders the real `client.js` against the real Host service and mock `gh`. Covers the five workbench tabs, PR / Issue / Run / Commit / FileDiff, Settings (including the GitHub CLI resolution path), the guide, the activity log, the five right-sidebar tabs, the branch menu, repository selection, the dark theme, a 760 px narrow viewport and loading/error states. The only console message is a 404 for the favicon the harness does not serve. |
-| DSH desktop install | Installed from a linked local directory and enabled, with `application: applied`. Through DSH diagnostics, 10 `github_*` tools were confirmed registered and the client slot `github-lite` active; the slot remained active after the row was re-enabled. |
+| DSH desktop install | Installed from a linked local directory and enabled, with `application: applied`. On DSH 0.4.0-rc.2, 10 `github_*` tools were confirmed registered and the client slot `github-lite` active; the slot remained active after the row was re-enabled. |
 | Real `gh` read-only smoke (test machine) | The test machine has `gh 2.108.0` installed and signed in. In a Host process whose PATH did not include GitHub CLI, the default `ghPath: "gh"` resolved automatically to the actual installation; reading the account and overview with the real `gh` succeeded (22 repositories, 0 warnings, `authError: null`). |
-| Not verified | No screenshots or manual clicks were taken in a real DSH desktop window: the README screenshots come from the preview harness. On real GitHub, only the read-only account / overview smoke above was performed; no writes were made to real GitHub and no end-to-end verification of PR / Issue / Run details or release downloads with real data was done. Other DSH versions and operating systems were not tested. |
+| Not verified | The README screenshots come from the preview harness, not a real DSH desktop window. On real GitHub, only the read-only account / overview smoke above was performed; no writes were made to real GitHub and no end-to-end verification of PR / Issue / Run details or release downloads with real data was done. DSH versions other than `0.3.0-rc.5` and `0.4.0-rc.2`, and other operating systems, were not tested. |
 
 ## Known limitations
 
 - **Limited coverage on real GitHub**: the real `gh` was only used to check sign-in and read the account and overview. PR / Issue / Run details, write operations, release uploads / downloads and secret writes rely mainly on mock tests. Before writing to a real repository for the first time, try the flow in a test repository and watch the approval prompts.
-- **Only one DSH environment tested**: DSH `0.3.0-rc.5` on the `desktop` profile of Windows. Other versions, profiles or operating systems may differ in exports, menu labels or styles.
+- **Limited DSH coverage**: verified on DSH `0.3.0-rc.5` and `0.4.0-rc.2` with the `desktop` profile on Windows. Other versions, profiles or operating systems may differ in exports, menu labels or styles.
 - **UI not visually inspected in the real window**: screenshots come from the preview harness with approximate theme tokens. Actual fonts, line heights and colors follow your DSH theme.
 - **`github_api` does no per-field validation**: it calls `gh api` with the given method, path and parameters, and GitHub returns any error. Check the arguments yourself and never pass a token.
 - **Truncation and budgets**: very large tool output, diffs and logs are truncated; workspace repository discovery has a budget, beyond which it shows 「扫描不完整」 (incomplete scan).

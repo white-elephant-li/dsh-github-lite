@@ -156,6 +156,66 @@ await test('repo overview rejects unregistered directories', async () => {
   await assert.rejects(() => service.getRepoOverview({ cwd: tmp }), (e) => e.code === 'forbidden-workspace');
 });
 
+await test('workspace registry: DSH 0.4 environments and DSH 0.3 path both resolve', async () => {
+  // Legacy shape (DSH 0.3): Workspace.path.
+  const legacy = service.listWorkspaces();
+  assert.equal(legacy.length, 1);
+  assert.equal(legacy[0].path, workspace);
+  assert.deepEqual(legacy[0].paths, [workspace]);
+  assert.equal(service.isRegisteredPath(appDir), true);
+  assert.equal(service.isRegisteredPath(tmp), false);
+  assert.equal(service.workspaceForPath(appDir).id, 'w1');
+  assert.equal(service.resolveCwd({ agent: { id: 's1' } }), workspace);
+
+  // DSH 0.4 shape: defaultEnvironmentId + environments store; a workspace may own several directories.
+  const extraWorkspace = path.join(tmp, 'workspace-extra');
+  const secondRepo = path.join(extraWorkspace, 'second-repo');
+  fs.mkdirSync(secondRepo, { recursive: true });
+  git(['init', '-b', 'main'], secondRepo);
+  git(['config', 'user.email', 'test@example.com'], secondRepo);
+  git(['config', 'user.name', 'Test User'], secondRepo);
+  fs.writeFileSync(path.join(secondRepo, 'README.md'), '# Second repo\n');
+  git(['add', '.'], secondRepo);
+  git(['commit', '-m', 'feat: second repo'], secondRepo);
+
+  const envId = 'env-1';
+  const modernServices = {
+    workspaceRegistry: {
+      list: () => [{ id: 'w2', title: 'modern', defaultEnvironmentId: envId, sessionIds: ['s9'] }],
+      environments: {
+        mainDirectory: (id) => {
+          if (id !== envId) throw new Error('unknown environment');
+          return workspace;
+        },
+        get: (id) => (id === envId ? { id, resources: [{ kind: 'dir', path: workspace }, { kind: 'dir', path: extraWorkspace }] } : undefined),
+      },
+    },
+    workingDirectory: {
+      get: (session) => session?.cwd || path.join(workspace, 'demo-app'),
+    },
+  };
+  const modernCtx = { get(name) { return modernServices[name]; } };
+  const modern = new GithubLite(modernCtx, cfg);
+  const list = modern.listWorkspaces();
+  assert.equal(list.length, 1);
+  assert.equal(list[0].path, workspace);
+  assert.deepEqual(list[0].paths, [workspace, extraWorkspace]);
+  assert.equal(modern.isRegisteredPath(secondRepo), true);
+  assert.equal(modern.isRegisteredPath(tmp), false);
+  const matched = modern.workspaceForPath(path.join(secondRepo, 'src'));
+  assert.equal(matched.id, 'w2');
+  assert.equal(matched.path, extraWorkspace);
+  assert.equal(matched.workspacePath, workspace);
+  // The Session's actual working directory is authoritative when the service provides it.
+  assert.equal(modern.resolveCwd({ agent: { session: { cwd: secondRepo }, id: 'other' } }), secondRepo);
+  // Without a Session object the workspace accounting still yields its main directory.
+  assert.equal(modern.resolveCwd({ agent: { id: 's9' } }), workspace);
+  const repo = await modern.getRepoOverview({ cwd: secondRepo, force: true });
+  assert.equal(repo.local.root, secondRepo);
+  assert.equal(repo.local.branch, 'main');
+  assert.equal(repo.workspace.id, 'w2');
+});
+
 await test('PR detail returns files, checks, comments, reviews and diff', async () => {
   const d = await service.getPrDetail({ repo: 'octocat/hello-world', number: 131 });
   assert.equal(d.pr.number, 131);

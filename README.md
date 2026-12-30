@@ -37,7 +37,7 @@
 
 | 依赖 | 要求 |
 | --- | --- |
-| DSH | 已在 `0.3.0-rc.5` 的 `desktop` profile 测试；清单声明 `engines.dsh: ^0.3.0-rc.5`。其他版本尚未测试。 |
+| DSH | 已在 `0.3.0-rc.5` 与 `0.4.0-rc.2` 的 `desktop` profile 测试；清单声明 `engines.dsh` 同时接受 `^0.3.0-rc.5` 与 `^0.4.0-rc.2`。其他版本尚未测试。 |
 | Node.js | `>=22`（清单声明 `engines.node`）。正常使用 DSH 时以其自带运行时为准；仅从源码运行构建或测试时需要命令行 Node.js。 |
 | Git | 命令行 `git` 可用（位于 `PATH`，或用 `gitPath` 指定）。 |
 | GitHub CLI | `gh` 已安装并完成 `gh auth login`；`gh auth status` 正常。插件不读取或保存 Token。 |
@@ -318,21 +318,21 @@ dsh-github-lite/
 
 ## 验证
 
-以下记录来自**测试机**（Windows；DSH `0.3.0-rc.5`，`desktop` profile）。除特别注明外，GitHub 数据来自仓库自带的 mock `gh`，不访问真实 GitHub。
+以下记录来自**测试机**（Windows；`desktop` profile；v1.0.1 在 DSH `0.3.0-rc.5` 上验证，v1.0.2 在 DSH `0.4.0-rc.2` 上验证）。除特别注明外，GitHub 数据来自仓库自带的 mock `gh`，不访问真实 GitHub。
 
 | 检查 | 结果 |
 | --- | --- |
-| Host 自动化：`node test/run.mjs` | **21 / 21 通过**。覆盖 gh 执行与可执行文件解析、概览、仓库、PR / Issue / Run 详情、失败日志、本地提交与 Diff、分支切换、搜索、操作记录、工具注册、审批、只读模式、Secret 输入、`/gh status` 等。 |
+| Host 自动化：`node test/run.mjs` | **22 / 22 通过**。覆盖 gh 执行与可执行文件解析、概览、仓库、PR / Issue / Run 详情、失败日志、本地提交与 Diff、分支切换、搜索、操作记录、工具注册、审批、只读模式、Secret 输入、`/gh status`，以及 DSH 0.3 的 `Workspace.path` 与 DSH 0.4 的 `defaultEnvironmentId` / `environments` 工作区模型。 |
 | 客户端模拟：`node test/client-sim.mjs` | **通过**。验证模块注册、工厂与 `apply`、四处槽位注册、样式注入，以及 CSS 不含硬编码颜色。 |
 | 界面回归：`node test/preview/shot.mjs` | **32 / 32 场景通过**。无头 Edge 渲染真实 `client.js`，数据源为真实 Host 服务 + mock `gh`；覆盖工作台五个标签页、PR / Issue / Run / Commit / FileDiff、设置（含 GitHub CLI 解析路径）、使用指南、操作记录、右侧栏五个页签、分支菜单、仓库选择、深色主题、760 px 窄屏及加载 / 错误状态。唯一的控制台信息是 harness 未提供 favicon 的 404。 |
-| DSH 桌面端安装 | 以本地目录链接安装并启用，`application: applied`；通过 DSH 调试接口确认 10 个 `github_*` 工具已注册，客户端槽位 `github-lite` 处于 active；重新启用条目后槽位仍为 active。 |
+| DSH 桌面端安装 | 以本地目录链接安装并启用，`application: applied`；在 DSH 0.4.0-rc.2 上确认 10 个 `github_*` 工具已注册，客户端槽位 `github-lite` 处于 active；重新启用条目后槽位仍为 active。 |
 | 真实 `gh` 只读冒烟（测试机） | 测试机安装 `gh 2.108.0` 并已登录。在 PATH 不含 GitHub CLI 的 Host 进程环境中，默认 `ghPath: "gh"` 自动解析到实际安装位置；用真实 `gh` 读取账号与总览成功（22 个仓库，0 warnings，`authError: null`）。 |
-| 未完成的验证 | 没有对真实 DSH 桌面窗口做截图或人工点按：README 中的截图来自预览 harness。真实 GitHub 只做了上述只读账号 / 概览冒烟，没有对真实 GitHub 执行写操作，也没有对 PR / Issue / Run 详情、Release 下载等做真实数据端到端验证。其他 DSH 版本与操作系统未测试。 |
+| 未完成的验证 | README 中的截图来自预览 harness，不是真实 DSH 桌面窗口的截图。真实 GitHub 只做了上述只读账号 / 概览冒烟，没有对真实 GitHub 执行写操作，也没有对 PR / Issue / Run 详情、Release 下载等做真实数据端到端验证。除 `0.3.0-rc.5` 与 `0.4.0-rc.2` 外的 DSH 版本与操作系统未测试。 |
 
 ## 已知限制
 
 - **真实 GitHub 覆盖有限**：真实 `gh` 只验证了登录态下的只读账号与总览；PR / Issue / Run 的详情与写操作、Release 上传 / 下载、Secret 写入等主要依赖 mock 测试。首次在真实仓库使用写操作前，请先在测试仓库确认流程，并留意审批提示。
-- **只测试了一种 DSH 环境**：Windows 上的 DSH `0.3.0-rc.5`、`desktop` profile。其他版本、profile 或操作系统的导出、菜单标签或样式可能存在差异。
+- **DSH 测试覆盖有限**：已在 Windows 上的 DSH `0.3.0-rc.5` 与 `0.4.0-rc.2`、`desktop` profile 验证。其他版本、profile 或操作系统的导出、菜单标签或样式可能存在差异。
 - **界面未经真实窗口目视**：截图来自预览 harness；主题变量为近似值。实际字体、行距与颜色以 DSH 主题为准。
 - **`github_api` 不做逐字段校验**：它按给定方法、路径、参数调用 `gh api`；错误由 GitHub 返回。使用前请自行核对参数，不要在参数中放入 Token。
 - **截断与预算**：超长工具输出、超大 Diff 与超大日志会被截断；工作区仓库扫描有上限，超出时显示「扫描不完整」。
